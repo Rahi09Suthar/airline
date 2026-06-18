@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kartavya Airlines — 3D Experience</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- THREE.JS SCENE -->
+<canvas id="three"></canvas>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo"><span class="logo-plane">✈</span> KARTAVYA</a>
+  <ul class="nav-links">
+    <li><a href="#dest">Destinations</a></li>
+    <li><a href="#feat">Experience</a></li>
+    <li><a href="#globe-sec">Routes</a></li>
+    <li><a href="#testi">Reviews</a></li>
+    <li><a href="#booking" class="nav-book">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HUD -->
+<div class="hud">
+  <div class="hud-ring">
+    <div class="hud-text">
+      <span class="hud-num" id="hud-alt">35K</span>
+      FT · ALT
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <p class="hero-tag">Kartavya Airlines · Next Generation Aviation</p>
+    <h1 class="hero-h1">Fly Into<br><span class="grad">Another Dimension</span></h1>
+    <p class="hero-p">120+ destinations. Three cabin classes. One airline that treats the sky as your living room.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-a">Book a Flight</a>
+      <a href="#dest" class="btn-b">Explore Routes</a>
+    </div>
+  </div>
+  <div class="scroll-ind">
+    <div class="scroll-ring"><div class="scroll-dot"></div></div>
+    Scroll
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="book-card rev">
+    <div class="book-top">✦ Flight Search</div>
+    <div class="tabs">
+      <button class="tab on" onclick="setTab(this)">Round Trip</button>
+      <button class="tab" onclick="setTab(this)">One Way</button>
+      <button class="tab" onclick="setTab(this)">Multi-City</button>
+    </div>
+    <div class="bform">
+      <div class="fl"><label>✈ From</label><input class="fi" type="text" placeholder="Mumbai (BOM)"></div>
+      <div class="fl"><label>🛬 To</label><input class="fi" type="text" placeholder="Dubai (DXB)"></div>
+      <div class="fl"><label>📅 Depart</label><input class="fi" type="date"></div>
+      <div class="fl"><label>👥 Passengers</label><input class="fi" type="text" placeholder="1 Adult · Economy"></div>
+      <button class="sbtn">Search →</button>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="dest">
+  <div class="sec-eye rev">✦ Where We Fly</div>
+  <h2 class="sec-h rev">Discover <span>120+ Destinations</span><br>Across 6 Continents</h2>
+  <div class="dg rev">
+    <div class="dc tall"><div class="dcbg bg-mum"><div class="city-lights"><svg viewBox="0 0 300 200" preserveAspectRatio="none"><rect x="20" y="120" width="8" height="80" fill="rgba(255,209,102,0.3)"/><rect x="35" y="80" width="12" height="120" fill="rgba(255,209,102,0.25)"/><rect x="55" y="100" width="15" height="100" fill="rgba(255,209,102,0.2)"/><rect x="78" y="60" width="10" height="140" fill="rgba(255,209,102,0.35)"/><rect x="95" y="90" width="18" height="110" fill="rgba(255,209,102,0.22)"/><rect x="122" y="40" width="14" height="160" fill="rgba(200,150,255,0.4)"/><rect x="144" y="70" width="9" height="130" fill="rgba(255,209,102,0.3)"/><rect x="162" y="110" width="20" height="90" fill="rgba(255,209,102,0.18)"/><rect x="190" y="55" width="12" height="145" fill="rgba(200,150,255,0.35)"/><rect x="210" y="85" width="16" height="115" fill="rgba(255,209,102,0.25)"/><rect x="234" y="75" width="11" height="125" fill="rgba(255,209,102,0.3)"/><rect x="254" y="45" width="22" height="155" fill="rgba(200,150,255,0.45)"/><rect x="280" y="100" width="10" height="100" fill="rgba(255,209,102,0.2)"/></svg></div></div><div class="dco"></div><span class="dc-price">Hub ✦</span><div class="dci"><div class="dc-city">Mumbai</div><div class="dc-sub">Maharashtra, India · BOM</div></div></div>
+    <div class="dc"><div class="dcbg bg-dxb"><div class="city-lights"><svg viewBox="0 0 200 180" preserveAspectRatio="none"><rect x="10" y="60" width="8" height="120" fill="rgba(255,180,80,0.4)"/><rect x="28" y="20" width="12" height="160" fill="rgba(255,209,102,0.5)"/><rect x="50" y="80" width="15" height="100" fill="rgba(255,180,80,0.3)"/><rect x="75" y="40" width="10" height="140" fill="rgba(255,220,100,0.45)"/><rect x="100" y="100" width="18" height="80" fill="rgba(255,180,80,0.25)"/><rect x="130" y="30" width="14" height="150" fill="rgba(255,209,102,0.5)"/><rect x="158" y="70" width="9" height="110" fill="rgba(255,180,80,0.35)"/><rect x="178" y="90" width="12" height="90" fill="rgba(255,220,100,0.3)"/></svg></div></div><div class="dco"></div><span class="dc-price">₹8,499</span><div class="dci"><div class="dc-city">Dubai</div><div class="dc-sub">UAE · DXB</div></div></div>
+    <div class="dc"><div class="dcbg bg-sin"><div class="city-lights"><svg viewBox="0 0 200 180" preserveAspectRatio="none"><rect x="15" y="70" width="8" height="110" fill="rgba(100,255,200,0.3)"/><rect x="35" y="30" width="14" height="150" fill="rgba(80,220,180,0.4)"/><rect x="60" y="90" width="10" height="90" fill="rgba(100,255,200,0.25)"/><rect x="82" y="50" width="18" height="130" fill="rgba(80,220,180,0.45)"/><rect x="112" y="20" width="12" height="160" fill="rgba(100,255,200,0.5)"/><rect x="138" y="60" width="16" height="120" fill="rgba(80,220,180,0.35)"/><rect x="164" y="80" width="10" height="100" fill="rgba(100,255,200,0.3)"/><rect x="184" y="100" width="8" height="80" fill="rgba(80,220,180,0.25)"/></svg></div></div><div class="dco"></div><span class="dc-price">₹12,199</span><div class="dci"><div class="dc-city">Singapore</div><div class="dc-sub">Singapore · SIN</div></div></div>
+    <div class="dc"><div class="dcbg bg-lon"></div><div class="dco"></div><span class="dc-price">₹28,000</span><div class="dci"><div class="dc-city">London</div><div class="dc-sub">United Kingdom · LHR</div></div></div>
+    <div class="dc"><div class="dcbg bg-tok"></div><div class="dco"></div><span class="dc-price">₹19,500</span><div class="dci"><div class="dc-city">Tokyo</div><div class="dc-sub">Japan · NRT</div></div></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="sg rev">
+    <div class="sc"><div class="sn" data-t="120">0</div><div class="sl">Global Destinations</div></div>
+    <div class="sc"><div class="sn" data-t="98">0</div><div class="sl">On-Time Performance %</div></div>
+    <div class="sc"><div class="sn" data-t="49" data-dec>0</div><div class="sl">Passenger Rating / 5</div></div>
+    <div class="sc"><div class="sn" data-t="2" data-sfx="M+">0</div><div class="sl">Happy Flyers</div></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="feat">
+  <div class="sec-eye rev">✦ The Kartavya Way</div>
+  <h2 class="sec-h rev">Flying, <span>Elevated</span></h2>
+  <div class="fg">
+    <div class="fc rev"><span class="fc-ico">🛋️</span><div class="fc-n">Ananta Business Suite</div><p class="fc-d">Fully flat beds, direct aisle access, and curated ambient lighting. Your sky sanctuary above the clouds.</p><span class="fc-tag tag-g">Business Class</span></div>
+    <div class="fc rev"><span class="fc-ico">🍛</span><div class="fc-n">Sky Kitchen by Manu</div><p class="fc-d">Michelin-recognized Chef Manu Sharma brings regional Indian cuisine and global fine dining to 35,000 feet.</p><span class="fc-tag tag-g">Dining</span></div>
+    <div class="fc rev"><span class="fc-ico">🎧</span><div class="fc-n">AeroStream 4K</div><p class="fc-d">3,000+ titles, 4K seatback screens, and spatial audio. Cinema, sports, and music in the sky.</p><span class="fc-tag tag-b">All Classes</span></div>
+    <div class="fc rev"><span class="fc-ico">🌐</span><div class="fc-n">Stellar Wi-Fi</div><p class="fc-d">Starlink-powered onboard internet delivering 200 Mbps globally. Stay connected at altitude.</p><span class="fc-tag tag-b">All Classes</span></div>
+    <div class="fc rev"><span class="fc-ico">🧘</span><div class="fc-n">Akash Wellness Pod</div><p class="fc-d">Mood lighting, aromatherapy, and guided meditation in our exclusive first-class wellness enclosures.</p><span class="fc-tag tag-p">First Class</span></div>
+    <div class="fc rev"><span class="fc-ico">⚡</span><div class="fc-n">AI-Powered Boarding</div><p class="fc-d">Facial recognition boarding. From kerb to gate in under 8 minutes — zero queues, zero friction.</p><span class="fc-tag tag-b">Smart Travel</span></div>
+  </div>
+</section>
+
+<!-- GLOBE -->
+<section id="globe-sec">
+  <div class="sec-eye rev">✦ Live Route Network</div>
+  <h2 class="sec-h rev">Our <span>Global Network</span><br>Rendered in Real Time</h2>
+  <div class="globe-wrap rev">
+    <canvas id="globe-canvas" width="460" height="460"></canvas>
+    <div class="globe-routes-label lbl-top">Live Route Map</div>
+    <div class="globe-routes-label lbl-bot">120 Destinations Worldwide</div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testi">
+  <div class="sec-eye rev">✦ Passenger Stories</div>
+  <h2 class="sec-h rev">Trusted by <span>Millions</span></h2>
+  <div class="tg">
+    <div class="tc rev"><div class="tstars">★★★★★</div><p class="tt">"The Ananta Business Suite was absolutely breathtaking. I arrived in London feeling more rested than when I left Mumbai. Kartavya has completely changed what flying means to me."</p><div class="ta"><div class="tav">👨‍💼</div><div><div class="tan">Arjun Mehta</div><div class="tar">BOM → LHR · Business</div></div></div></div>
+    <div class="tc rev"><div class="tstars">★★★★★</div><p class="tt">"The butter chicken at 35,000 feet was better than most restaurants I've been to. And every single crew member treated passengers like genuine guests, not cargo."</p><div class="ta"><div class="tav">👩</div><div><div class="tan">Priya Krishnamurthy</div><div class="tar">DEL → DXB · Economy Plus</div></div></div></div>
+    <div class="tc rev"><div class="tstars">★★★★★</div><p class="tt">"Facial recognition got me from kerb to gate in 6 minutes flat. The tech feels genuinely futuristic. Kartavya is my only airline now — no question about it."</p><div class="ta"><div class="tav">👨‍💻</div><div><div class="tan">Rohan Desai</div><div class="tar">BLR → SIN · Economy</div></div></div></div>
+  </div>
+</section>
+
+<!-- APP -->
+<section id="app">
+  <div class="app-box rev">
+    <h2 class="app-h">Fly Smarter with the<br><span class="app-grad">Kartavya App</span></h2>
+    <p class="app-p">One-tap check-in, live flight tracking, lounge access QR codes, and AeroMiles on every journey. Your sky companion, always in your pocket.</p>
+    <div class="app-btns">
+      <a href="#" class="ab"><span class="ab-ico">📱</span><span><span class="ab-s">Download on the</span><span class="ab-b">App Store</span></span></a>
+      <a href="#" class="ab"><span class="ab-ico">🤖</span><span><span class="ab-s">Get it on</span><span class="ab-b">Google Play</span></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fg2">
+    <div class="fb"><a href="#" class="logo" style="font-size:1.1rem"><span class="logo-plane" style="font-size:1.3rem">✈</span>KARTAVYA</a><p>Redefining Indian aviation with world-class comfort, unparalleled service, and a genuine commitment to connecting every corner of the globe.</p></div>
+    <div><div class="fcol-t">Fly</div><ul class="flinks"><li><a href="#">Book a Flight</a></li><li><a href="#">Manage Booking</a></li><li><a href="#">Online Check-in</a></li><li><a href="#">Flight Status</a></li><li><a href="#">Destinations</a></li></ul></div>
+    <div><div class="fcol-t">Experience</div><ul class="flinks"><li><a href="#">First Class</a></li><li><a href="#">Business Class</a></li><li><a href="#">Economy Plus</a></li><li><a href="#">Dining</a></li><li><a href="#">Lounges</a></li></ul></div>
+    <div><div class="fcol-t">Company</div><ul class="flinks"><li><a href="#">About Kartavya</a></li><li><a href="#">Careers</a></li><li><a href="#">Sustainability</a></li><li><a href="#">Press Room</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="fbot"><span>© 2026 Kartavya Airlines Ltd. All rights reserved.</span><span class="ftag">✈ India's Gateway to the World</span><span>Privacy · Terms · Cookies</span></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
